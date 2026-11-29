@@ -4,10 +4,10 @@ import re
 PATTERNS = {
     "tax_code": r"(?:ma so thue|mst|tax code)\s*[:\-]?\s*([0-9]{13}|[0-9]{10}(?:\s*-\s*[0-9]{3})?)",
     "invoice_number": r"(?:so hoa don|invoice no|invoice number)\s*[:\-]?\s*([A-Z0-9\-]+)",
-    "date": r"(?:ngay|date)\s*[:\-]?\s*(\d{1,2}\s+thang\s+\d{1,2}\s+nam\s+\d{4}|\d{4}[\/\-\.]\d{1,2}[\/\-\.]\d{1,2}|\d{1,2}[\/\-\.]\d{1,2}[\/\-\.]\d{4})",
-    "buyer": r"(?:khach hang|buyer)\s*[:\-]?\s*(.+)",
+    "date": r"(?:ngay(?: lap(?: hoa don)?| xuat| hoa don| ky)?|invoice date|date)\s*[:\-]?\s*(\d{1,2}\s+thang\s+\d{1,2}\s+nam\s+\d{4}|\d{4}[\/\-\.]\d{1,2}[\/\-\.]\d{1,2}|\d{1,2}[\/\-\.]\d{1,2}[\/\-\.]\d{4})",
+    "buyer": r"(?:don vi mua(?: hang)?|ten nguoi mua(?: hang)?|ho ten nguoi mua(?: hang)?|nguoi mua(?: hang)?|khach hang|buyer)\s*[:\-]?\s*(.+)",
     "description": r"(?:noi dung|description)\s*[:\-]?\s*(.+)",
-    "total_amount_vnd": r"(?:tong cong|tong thanh toan|tong tien|thanh tien|total)\s*[:\-]?\s*([0-9\., ]+)",
+    "total_amount_vnd": r"(?:tong cong tien thanh toan|tong tien thanh toan|tong cong thanh toan|tong cong tien|tong thanh toan|tong cong|tong tien|thanh tien|total|thanh toan)\s*[:\-]?\s*([0-9][0-9\., ]*)",
 }
 
 
