@@ -132,6 +132,37 @@ def main():
         print(f"FAIL 13-digit tax code: expected '0101234567890', got {tax13_result.get('tax_code')!r}")
         return 1
 
+    compound_total_text = (
+        "Công ty Cổ phần Dịch vụ Số\n"
+        "Mã số thuế: 0101234567\n"
+        "Số hóa đơn: HD-2026-0789\n"
+        "Ngày: 29/11/2026\n"
+        "Khách hàng: Nguyen Van A\n"
+        "Nội dung: Dịch vụ đám mây\n"
+        "Tổng cộng tiền thanh toán: 2.500.000 VND\n"
+    )
+    compound_total_result = extract_with_rules(compound_total_text)
+    if compound_total_result.get("total_amount_vnd") != 2500000:
+        print(f"FAIL compound total: expected 2500000, got {compound_total_result.get('total_amount_vnd')!r}")
+        return 1
+
+    issue_date_text = (
+        "Công ty TNHH Giải Pháp Công Nghệ\n"
+        "Mã số thuế: 0312345678\n"
+        "Số hóa đơn: HD-2026-1129\n"
+        "Ngày lập: 29/11/2026\n"
+        "Đơn vị mua hàng: Công ty TNHH Global Tech\n"
+        "Nội dung: Giấy phép phần mềm\n"
+        "Tổng cộng: 1.000.000 VND\n"
+    )
+    issue_date_result = extract_with_rules(issue_date_text)
+    if issue_date_result.get("date") != "29/11/2026":
+        print(f"FAIL issue date: expected '29/11/2026', got {issue_date_result.get('date')!r}")
+        return 1
+    if issue_date_result.get("buyer") != "Công ty TNHH Global Tech":
+        print(f"FAIL buyer don vi mua: expected 'Công ty TNHH Global Tech', got {issue_date_result.get('buyer')!r}")
+        return 1
+
     print("Fallback casing test passed.")
     return 0
 
