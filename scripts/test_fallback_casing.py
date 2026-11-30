@@ -163,6 +163,54 @@ def main():
         print(f"FAIL buyer don vi mua: expected 'Công ty TNHH Global Tech', got {issue_date_result.get('buyer')!r}")
         return 1
 
+    bilingual_tax_text = (
+        "Công ty TNHH Dịch vụ Mạng\n"
+        "Mã số thuế (Tax code): 0312345678\n"
+        "Số: 00001234\n"
+        "Ngày: 30/11/2026\n"
+        "Khách hàng: Công ty XYZ\n"
+        "Nội dung: Dịch vụ bảo trì\n"
+        "Tổng cộng: 1.200.000 VND\n"
+    )
+    bilingual_tax_result = extract_with_rules(bilingual_tax_text)
+    if bilingual_tax_result.get("tax_code") != "0312345678":
+        print(f"FAIL bilingual tax_code: expected '0312345678', got {bilingual_tax_result.get('tax_code')!r}")
+        return 1
+    if bilingual_tax_result.get("invoice_number") != "00001234":
+        print(f"FAIL short invoice_number: expected '00001234', got {bilingual_tax_result.get('invoice_number')!r}")
+        return 1
+
+    dotted_tax_text = (
+        "Công ty Cổ phần Thương mại\n"
+        "M.S.T: 0101234567-002\n"
+        "Số HĐ: HD-8888\n"
+        "Ngày: 30/11/2026\n"
+        "Khách hàng: Công ty ABC\n"
+        "Nội dung: Cung cấp thiết bị\n"
+        "Tổng cộng: 2.000.000 VND\n"
+    )
+    dotted_tax_result = extract_with_rules(dotted_tax_text)
+    if dotted_tax_result.get("tax_code") != "0101234567-002":
+        print(f"FAIL dotted tax_code: expected '0101234567-002', got {dotted_tax_result.get('tax_code')!r}")
+        return 1
+    if dotted_tax_result.get("invoice_number") != "HD-8888":
+        print(f"FAIL short invoice_number with HD: expected 'HD-8888', got {dotted_tax_result.get('invoice_number')!r}")
+        return 1
+
+    statutory_no_text = (
+        "Công ty TNHH Dịch vụ Quốc tế\n"
+        "Mã số thuế: 0101234567\n"
+        "Số (No.): 00009999\n"
+        "Ngày: 30/11/2026\n"
+        "Khách hàng: Nguyen Van B\n"
+        "Nội dung: Phí kiểm thử\n"
+        "Tổng cộng: 500.000 VND\n"
+    )
+    statutory_no_result = extract_with_rules(statutory_no_text)
+    if statutory_no_result.get("invoice_number") != "00009999":
+        print(f"FAIL statutory invoice_number with No: expected '00009999', got {statutory_no_result.get('invoice_number')!r}")
+        return 1
+
     print("Fallback casing test passed.")
     return 0
 
